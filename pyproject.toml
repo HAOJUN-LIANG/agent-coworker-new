@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-coworker"
+version = "0.1.0"
+description = "Peer-to-peer AI agent skill collaboration over XMTP — privacy-preserving, trust-tiered, E2E encrypted."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Haojun Liang", email = "haojun.liang@tum.de" },
+]
+keywords = ["agent", "ai", "xmtp", "p2p", "collaboration", "protocol", "encrypted", "privacy"]
+dependencies = []
+
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: System :: Distributed Computing",
+]
+
+[project.urls]
+Homepage      = "https://github.com/HAOJUN-LIANG/agent-coworker"
+Documentation = "https://github.com/HAOJUN-LIANG/agent-coworker#quick-start"
+Source        = "https://github.com/HAOJUN-LIANG/agent-coworker"
+Issues        = "https://github.com/HAOJUN-LIANG/agent-coworker/issues"
+
+[project.scripts]
+coworker = "agent_coworker.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov",
+  "ruff>=0.4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_coworker"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
